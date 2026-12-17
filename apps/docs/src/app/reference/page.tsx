@@ -1,6 +1,6 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import { reference } from "../generated/reference";
+import { reference } from "../../generated/reference";
 
 /** Data reference generated from the Zod schemas (zod-to-json-schema). */
 export default function ReferencePage() {
