@@ -1,0 +1,20 @@
+# Earthworks and water
+
+Rainwater math and a rule-engine stub with guardrails that can never be turned off.
+
+## What this module owns
+
+- `logic/rules.ts`: the rule engine. Every suggestion carries a `reason` string. Guardrails include the steep-slope swale block, foundation clearance, and the standing "Call 811 before you dig" and "check local code/HOA rules" notes.
+- `ui/page.tsx`: a no-JavaScript GET form plus a results list.
+
+## The math
+
+`roofCatchmentGallons(sqft, inches) = sqft * inches * 0.623` lives in
+`@ffp/core` water logic and is unit tested there and here. The constant is
+gallons per square foot per inch of rain.
+
+## Guardrails
+
+- Slopes steeper than 15% never get swale suggestions.
+- Water must stay at least 10 feet from foundations.
+- Every render includes the 811 and local-code notes, regardless of inputs.
