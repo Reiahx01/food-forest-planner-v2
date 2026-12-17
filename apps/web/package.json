@@ -1,0 +1,45 @@
+{
+  "name": "@ffp/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --root ../..",
+    "test:e2e": "playwright test",
+    "size": "size-limit"
+  },
+  "dependencies": {
+    "@ffp/core": "workspace:*",
+    "@ffp/data": "workspace:*",
+    "@ffp/theme": "workspace:*",
+    "@ffp/ui": "workspace:*",
+    "next": "^16.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "server-only": "^0.0.1",
+    "sharp": "^0.34.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.55.0",
+    "@size-limit/file": "^11.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "size-limit": "^11.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "size-limit": [
+    {
+      "name": "First load JS for the home route",
+      "path": "/",
+      "limit": "100 KB"
+    }
+  ]
+}
