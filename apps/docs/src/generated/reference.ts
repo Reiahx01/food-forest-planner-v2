@@ -1,0 +1,4 @@
+export interface Reference { body: string }
+export const reference: Reference = {
+  "body": "# Data reference\n\nEvery table below is generated from the Zod schemas in `@ffp/core`. Field notes come from `.describe()`, which CI enforces on every field.\n\n## Plant\n\n| Field | Type | Notes |\n| --- | --- | --- |\n_No fields exported for this schema._\n\n## CompanionEdge\n\n| Field | Type | Notes |\n| --- | --- | --- |\n_No fields exported for this schema._\n\n## CompanionGraph\n\n| Field | Type | Notes |\n| --- | --- | --- |\n_No fields exported for this schema._\n\n## MapObject\n\n| Field | Type | Notes |\n| --- | --- | --- |\n_No fields exported for this schema._\n\n## MapPlan\n\n| Field | Type | Notes |\n| --- | --- | --- |\n_No fields exported for this schema._\n\n## Location\n\n| Field | Type | Notes |\n| --- | --- | --- |\n_No fields exported for this schema._"
+};
