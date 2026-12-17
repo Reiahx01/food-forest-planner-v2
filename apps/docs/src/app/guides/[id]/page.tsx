@@ -2,13 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import featuresJson from "../../generated/features.json";
-import guidesJson from "../../generated/guides.json";
-
-interface Guide {
-  title: string;
-  body: string;
-}
+import { features } from "../../../generated/features";
+import { guides } from "../../../generated/guides";
 
 export function generateStaticParams(): Array<{ id: string }> {
   return features.map((feature) => ({ id: feature.id }));
