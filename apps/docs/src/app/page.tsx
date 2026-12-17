@@ -1,14 +1,4 @@
-import featuresJson from "../generated/features.json";
-
-interface Feature {
-  id: string;
-  title: string;
-  href: string;
-  order: number;
-  dependsOn: string[];
-  schemaNames: string[];
-  blurb: string;
-}
+import { features } from "../generated/features";
 
 /** Feature list generated from the module manifests by scripts/generate.ts. */
 
