@@ -1,0 +1,19 @@
+# Moon calendar
+
+A local-first moon phase calendar with clearly labelled traditional guidance.
+
+## What this module owns
+
+- `logic/calendar.ts`: month grid arrangement plus the map of traditional moon-planting notes. Every note string says "Tradition says" so no UI surface can present folklore as science.
+- `logic/ics.ts`: a minimal `.ics` builder for exporting the month's notable phases. See the TODO in the file for full RFC 5545 hardening.
+- `ui/page.tsx`: server component rendering the month grid and the tradition notes.
+
+## How phases are computed
+
+Phases come from `suncalc` inside `@ffp/core` lunar logic. There is no network
+call, no API key, and no telemetry; the calendar works offline.
+
+## Calendar export
+
+`GET /api/lunar/ics` returns a text/calendar file with the new moon, first
+quarter, full moon, and last quarter dates for the current month.
