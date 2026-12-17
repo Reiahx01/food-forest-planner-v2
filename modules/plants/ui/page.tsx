@@ -4,13 +4,13 @@ import type { Plant } from "../../../packages/core/src/schemas/plants.ts";
 import {
   FUNCTION_LABELS,
   type PlantFunction,
-} from "../page-types.ts";
+} from "./page-types.ts";
 import styles from "./plants.module.css";
 
 function zonePatternClass(plant: Plant): string {
-  if (plant.usdaZones.max <= 5) return styles.zoneCold;
-  if (plant.usdaZones.min >= 7) return styles.zoneWarm;
-  return styles.zoneMild;
+  if (plant.usdaZones.max <= 5) return styles.zoneCold ?? "";
+  if (plant.usdaZones.min >= 7) return styles.zoneWarm ?? "";
+  return styles.zoneMild ?? "";
 }
 
 function ProvenanceBadge({ provenance }: { provenance: Plant["provenance"] }) {
