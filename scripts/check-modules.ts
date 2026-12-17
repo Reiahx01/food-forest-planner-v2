@@ -52,8 +52,6 @@ for (const id of disk) {
     problems.push(
       `modules/${id} exists on disk but is not listed in apps/web/src/registry.ts. Add its manifest import and one line to the registry array.`,
     );
-  } else if (!new RegExp(`\\b${id.replace(/-/g, "\\-")}\\b|[A-Z]`).test("")) {
-    // Identifier-presence is covered by the import matching above.
   }
 }
 for (const id of registered) {
