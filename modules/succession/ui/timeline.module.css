@@ -1,0 +1,47 @@
+.wrap {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.slider {
+  min-height: 44px;
+}
+
+.slider:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.yearLine {
+  color: var(--text-muted);
+}
+
+.svg {
+  width: 100%;
+  max-height: 18rem;
+  border: var(--hairline);
+  background: var(--surface-raised);
+}
+
+.canopy {
+  fill: color-mix(in srgb, var(--emerald) 30%, transparent);
+  stroke: var(--emerald);
+  stroke-width: 0.4;
+}
+
+.svgLabel {
+  fill: var(--text);
+  font-size: 3px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: var(--space-2);
+  border-bottom: var(--hairline);
+}
