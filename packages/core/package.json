@@ -1,0 +1,23 @@
+{
+  "name": "@ffp/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "suncalc": "^1.9.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/suncalc": "^1.8.3",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --root ../.."
+  }
+}
