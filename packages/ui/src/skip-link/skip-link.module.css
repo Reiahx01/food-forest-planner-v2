@@ -1,0 +1,19 @@
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--surface-raised);
+  color: var(--text);
+  border: var(--hairline);
+  padding: var(--space-3) var(--space-4);
+  min-height: 44px;
+  font-family: var(--font-body);
+}
+
+.skip:focus {
+  left: var(--space-3);
+  top: var(--space-3);
+  z-index: 100;
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
