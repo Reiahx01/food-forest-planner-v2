@@ -1,0 +1,36 @@
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.grid th,
+.grid td {
+  border: var(--hairline);
+  padding: var(--space-2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cell {
+  display: table-cell;
+}
+
+.day {
+  display: block;
+  font-weight: 700;
+}
+
+.phase {
+  display: block;
+}
+
+.light {
+  display: block;
+  color: var(--text-muted);
+}
+
+.traditionNote {
+  color: var(--text-muted);
+  font-style: italic;
+}
