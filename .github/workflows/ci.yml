@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Order required by the project contract: typecheck, lint, module checks,
+      # unit tests, build, e2e/a11y smoke, JS size budget, docs build (part of build).
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm check:modules
+      - run: pnpm test
+      - run: pnpm build
+      - name: Playwright + axe smoke tests on every module page
+        working-directory: apps/web
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:e2e
+      - name: First-load JS size budget
+        working-directory: apps/web
+        run: pnpm size
