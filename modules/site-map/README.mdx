@@ -1,0 +1,26 @@
+# Site map
+
+Draw your land once, then place plants on it in real-world feet.
+
+## What this module owns
+
+- `logic/calibration.ts`: pure scale math. Two clicked points plus a known distance produce pixels-per-foot; every stored coordinate is in feet.
+- `logic/shapes.ts`: pure object operations, including the full keyboard equivalent of the canvas: arrows move the selected object, Shift plus arrows resize it, Delete removes it.
+- `ui/page.tsx`: server-rendered upload form and plan view; `ui/MapCanvas.tsx`: the only client component, holding the calibration clicks, the SVG canvas, the object table, and the save action.
+- `ui/actions.ts`: server actions for upload and save. Both validate with Zod and authorize through the single `requireUser()` data-access stub.
+
+## Upload security
+
+Uploads are treated as untrusted input:
+
+- Requests are limited to image files of at most 8 MB.
+- The real format is checked from magic bytes (JPEG, PNG, WebP). The browser-declared type is not trusted.
+- SVG is rejected outright by extension, declared type, and content scan, so no uploaded markup is ever rendered.
+- Images are re-encoded with `sharp` (rotation applied, quality capped), which also strips EXIF and GPS metadata.
+- Stored plans keep only the re-encoded file name, pixel size, calibration line, and objects in feet. Locations elsewhere in the app stay ZIP-level or two-decimal coordinates.
+
+## Accessibility contract
+
+The object table is the non-visual equivalent of the canvas, not an afterthought:
+selecting a row and using arrow keys, Shift plus arrows, and Delete performs the
+same edits, and every action announces itself in a polite live region.
