@@ -1,5 +1,5 @@
 import { Card } from "../../../../packages/ui/src/index.ts";
-import { orderedRegistry } from "../../registry.ts";
+import { orderedRegistry } from "../registry.ts";
 
 export default function HomePage() {
   const modules = orderedRegistry();
