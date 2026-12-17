@@ -1,0 +1,10 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["../../packages/core/src/index.ts"],
+  "tsconfig": "../../packages/core/tsconfig.json",
+  "out": "public/api",
+  "includeVersion": false,
+  "readme": "none",
+  "cleanOutputDir": true,
+  "entryPointStrategy": "expand"
+}
