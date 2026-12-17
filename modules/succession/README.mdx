@@ -1,0 +1,15 @@
+# Succession timeline
+
+See how canopy spacing changes across years 1, 3, 5, 10, and 20.
+
+## What this module owns
+
+- `logic/timeline.ts`: builds one row per canopy plant with radii for each design year, using the growth curve in `@ffp/core` geometry. Pure functions only.
+- `ui/Timeline.tsx`: the only client component in the module. It renders the slider, the SVG drawing, and a table with the same numbers, so screen-reader users get the full picture.
+- `ui/page.tsx`: server component that seeds the timeline from the plant library.
+
+## Growth curve
+
+`canopyRadiusAtYear({ matureRadiusFeet, yearsToMaturity, year })` is a logistic
+curve pinned to the mature radius once a plant is well past maturity. Swapping
+in species-specific curves later means changing one function in core.
