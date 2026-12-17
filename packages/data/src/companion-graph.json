@@ -1,0 +1,53 @@
+{
+  "edges": [
+    {
+      "a": "caragana",
+      "b": "apple",
+      "type": "helps",
+      "evidence": "studied",
+      "source": "USDA National Agroforestry Center tree alley notes"
+    },
+    {
+      "a": "comfrey",
+      "b": "apple",
+      "type": "helps",
+      "evidence": "traditional",
+      "source": "Permaculture guild literature (traditional claim, not studied here)"
+    },
+    {
+      "a": "yarrow",
+      "b": "apple",
+      "type": "attracts-beneficials",
+      "evidence": "observed",
+      "source": "Xerces Society pollinator plant lists"
+    },
+    {
+      "a": "strawberry",
+      "b": "gooseberry",
+      "type": "helps",
+      "evidence": "traditional",
+      "source": "Traditional companion-planting compilations"
+    },
+    {
+      "a": "lupine",
+      "b": "elderberry",
+      "type": "attracts-beneficials",
+      "evidence": "observed",
+      "source": "Regional pollinator habitat guides"
+    },
+    {
+      "a": "apple",
+      "b": "strawberry",
+      "type": "shares-pests",
+      "evidence": "traditional",
+      "source": "Companion-planting folklore compilations"
+    },
+    {
+      "a": "comfrey",
+      "b": "strawberry",
+      "type": "inhibits",
+      "evidence": "traditional",
+      "source": "Companion-planting folklore compilations"
+    }
+  ]
+}

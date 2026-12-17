@@ -1,0 +1,174 @@
+[
+  {
+    "id": "apple",
+    "commonName": "Apple",
+    "scientificName": "Malus domestica",
+    "functions": ["pollinator"],
+    "matureSize": { "heightFeet": 18, "spreadFeet": 16 },
+    "sun": "full",
+    "water": "medium",
+    "usdaZones": { "min": 4, "max": 8 },
+    "edibleParts": ["fruit"],
+    "toxicToPets": false,
+    "toxicToChildren": false,
+    "wildlifeValue": "high",
+    "sources": [
+      {
+        "title": "USDA NRCS plant guide",
+        "url": "https://plants.usda.gov/plant-profile/docs/APDO2"
+      },
+      {
+        "title": "Extension fruit tree basics",
+        "url": "https://extension.psu.edu/tree-fruit-production"
+      }
+    ],
+    "provenance": "curated"
+  },
+  {
+    "id": "comfrey",
+    "commonName": "Comfrey",
+    "scientificName": "Symphytum officinale",
+    "functions": ["dynamic-accumulator"],
+    "matureSize": { "heightFeet": 3, "spreadFeet": 4 },
+    "sun": "partial",
+    "water": "medium",
+    "usdaZones": { "min": 4, "max": 9 },
+    "edibleParts": [],
+    "toxicToPets": true,
+    "toxicToChildren": true,
+    "wildlifeValue": "medium",
+    "sources": [
+      {
+        "title": "NC State Extension profile",
+        "url": "https://plants.ces.ncsu.edu/plants/symphytum-officinale/"
+      }
+    ],
+    "provenance": "curated"
+  },
+  {
+    "id": "caragana",
+    "commonName": "Siberian peashrub",
+    "scientificName": "Caragana arborescens",
+    "functions": ["nitrogen-fixer", "pollinator"],
+    "matureSize": { "heightFeet": 12, "spreadFeet": 10 },
+    "sun": "full",
+    "water": "low",
+    "usdaZones": { "min": 2, "max": 7 },
+    "edibleParts": ["seeds (young pods)"],
+    "toxicToPets": false,
+    "toxicToChildren": false,
+    "wildlifeValue": "high",
+    "sources": [
+      {
+        "title": "USDA NRCS conservation plant",
+        "url": "https://plants.usda.gov/plant-profile/docs/CAAR18"
+      }
+    ],
+    "provenance": "curated"
+  },
+  {
+    "id": "gooseberry",
+    "commonName": "Gooseberry",
+    "scientificName": "Ribes uva-crispa",
+    "functions": ["pollinator", "pest-confuser"],
+    "matureSize": { "heightFeet": 4, "spreadFeet": 4 },
+    "sun": "partial",
+    "water": "medium",
+    "usdaZones": { "min": 3, "max": 8 },
+    "edibleParts": ["fruit"],
+    "toxicToPets": false,
+    "toxicToChildren": false,
+    "wildlifeValue": "medium",
+    "sources": [
+      {
+        "title": "Extension ribes guidance",
+        "url": "https://extension.umn.edu/fruit/growing-currants-gooseberries"
+      }
+    ],
+    "provenance": "curated"
+  },
+  {
+    "id": "strawberry",
+    "commonName": "Strawberry",
+    "scientificName": "Fragaria x ananassa",
+    "functions": ["groundcover"],
+    "matureSize": { "heightFeet": 1, "spreadFeet": 2 },
+    "sun": "full",
+    "water": "medium",
+    "usdaZones": { "min": 3, "max": 10 },
+    "edibleParts": ["fruit"],
+    "toxicToPets": false,
+    "toxicToChildren": false,
+    "wildlifeValue": "low",
+    "sources": [
+      {
+        "title": "Extension strawberry basics",
+        "url": "https://extension.illinois.edu/strawberries"
+      }
+    ],
+    "provenance": "curated"
+  },
+  {
+    "id": "yarrow",
+    "commonName": "Yarrow",
+    "scientificName": "Achillea millefolium",
+    "functions": ["dynamic-accumulator", "pollinator", "pest-confuser"],
+    "matureSize": { "heightFeet": 2, "spreadFeet": 2 },
+    "sun": "full",
+    "water": "low",
+    "usdaZones": { "min": 3, "max": 9 },
+    "edibleParts": [],
+    "toxicToPets": false,
+    "toxicToChildren": false,
+    "wildlifeValue": "high",
+    "sources": [
+      {
+        "title": "Xerces Society plant list",
+        "url": "https://xerces.org/pollinator-conservation/plant-lists"
+      }
+    ],
+    "provenance": "curated"
+  },
+  {
+    "id": "lupine",
+    "commonName": "Lupine",
+    "scientificName": "Lupinus polyphyllus",
+    "functions": ["nitrogen-fixer", "pollinator"],
+    "matureSize": { "heightFeet": 4, "spreadFeet": 2 },
+    "sun": "partial",
+    "water": "medium",
+    "usdaZones": { "min": 4, "max": 8 },
+    "edibleParts": [],
+    "toxicToPets": true,
+    "toxicToChildren": true,
+    "wildlifeValue": "medium",
+    "sources": [
+      {
+        "title": "Poison Control plant note",
+        "url": "https://www.poison.org/articles/lupine"
+      }
+    ],
+    "provenance": "curated"
+  },
+  {
+    "id": "elderberry",
+    "commonName": "Elderberry",
+    "scientificName": "Sambucus canadensis",
+    "functions": ["pollinator", "dynamic-accumulator"],
+    "matureSize": { "heightFeet": 10, "spreadFeet": 8 },
+    "sun": "partial",
+    "water": "high",
+    "usdaZones": { "min": 3, "max": 9 },
+    "edibleParts": ["flowers", "cooked fruit"],
+    "toxicToPets": true,
+    "toxicToChildren": true,
+    "wildlifeValue": "high",
+    "sources": [
+      {
+        "title": "USDA NRCS plant guide",
+        "url": "https://plants.usda.gov/plant-profile/docs/SACA11"
+      }
+    ],
+    "provenance": "curated"
+  }
+]
