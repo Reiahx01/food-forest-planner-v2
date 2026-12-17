@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config/schema.json",
+  "changelog": ["@changesets/cli/github", { "repo": "example/food-forest-planner" }],
+  "commit": false,
+  "access": { "public": false, "privatePackages": { "version": true, "tag": false } },
+  "___privatePackages": {
+    "version": true,
+    "tag": false
+  },
+  "fixed": [],
+  "linked": [],
+  "updateInternalDependencies": "patch",
+  "ignore": []
+}
