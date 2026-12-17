@@ -1,0 +1,25 @@
+# Companions
+
+A typed graph of plant relationships plus a first-pass guild builder.
+
+## What this module owns
+
+- `logic/guild.ts`: pure graph functions. `missingGuildFunctions()` is the heart of the guild builder: it unions the functions of a center plant with its chosen companions and reports which required jobs are uncovered.
+- `ui/page.tsx`: tabs built on the Radix tabs primitive; the guild builder works without JavaScript through a plain GET form.
+
+## Edge contract
+
+Every edge carries `{ a, b, type, evidence, source }`:
+
+- `type`: `helps`, `inhibits`, `attracts-beneficials`, or `shares-pests`.
+- `evidence`: `traditional`, `observed`, or `studied`.
+- `source`: where the claim came from.
+
+Only `helps` and `attracts-beneficials` edges feed guild suggestions. Inhibits
+and shares-pests edges surface as warnings.
+
+## Depends on
+
+- `plants`: edge endpoints must be plant ids that exist in the library. The
+  registry validator fails the build if the plants module is removed while this
+  module still depends on it.
