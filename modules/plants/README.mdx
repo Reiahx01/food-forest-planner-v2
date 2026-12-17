@@ -1,0 +1,23 @@
+# Plants
+
+The plant library is the shared vocabulary of the planner. Every other module
+reads plants through the `PlantSchema` contract in `@ffp/core`, so adding data
+never breaks geometry, guild, or timeline features.
+
+## What this module owns
+
+- `logic/plants.ts`: pure helpers such as zone and sun filtering, plus plain-language labels for guild functions.
+- `ui/page.tsx`: a server-rendered library table with sources, safety notes, zone patterns with text labels, and provenance badges.
+- `manifest.ts`: registers the module and exposes `PlantSchema` for the docs generator.
+
+## Data rules
+
+- Seed data lives in `packages/data/src/plants.json` and must pass `PlantSchema`.
+- Every record lists at least one source URL.
+- `provenance` distinguishes curated records from AI-researched drafts.
+- AI-researched records always show the "AI-researched, verify before you rely on it" badge.
+
+## Adding a plant
+
+Add the record to `packages/data/plants.json`, keeping the field names exactly as
+described in the schema. Tests fail if a record is missing a field or a source.
