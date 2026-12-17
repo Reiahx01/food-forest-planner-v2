@@ -18,7 +18,7 @@ import {
   applyKeyboard,
   type ObjectKind,
 } from "../logic/shapes.ts";
-import { savePlan } from "./actions.ts";
+import { savePlan } from "../../../apps/web/src/lib/site-map-actions.ts";
 import styles from "./map.module.css";
 
 export interface MapCanvasProps {
@@ -31,6 +31,12 @@ export interface MapCanvasProps {
 interface PxClick {
   pxPoint: MapPoint;
   feetPoint: MapPoint | null;
+}
+
+interface ClickLike {
+  currentTarget: { getBoundingClientRect(): DOMRect };
+  clientX: number;
+  clientY: number;
 }
 
 function round1(value: number): number {
@@ -72,7 +78,7 @@ export function MapCanvas({
       : null;
   const feetSize = perFoot ? imageFeetSize(imagePx, perFoot) : null;
 
-  function clickFromImage(event: ReactMouseEvent<HTMLElement>): PxClick | null {
+  function clickFromImage(event: ClickLike): PxClick | null {
     const element = event.currentTarget;
     const rect = element.getBoundingClientRect();
     const scaleX = imagePx.width / Math.max(rect.width, 1);

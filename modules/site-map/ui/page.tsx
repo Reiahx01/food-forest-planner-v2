@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { MapObject } from "../../../packages/core/src/schemas/map.ts";
 import { Card, Glossary } from "../../../packages/ui/src/index.ts";
-import { uploadMapImage } from "./actions.ts";
+import { uploadMapImage } from "../../../apps/web/src/lib/site-map-actions.ts";
 import { MapCanvas } from "./MapCanvas.tsx";
 import styles from "./map.module.css";
 
