@@ -1,0 +1,63 @@
+/*
+ * Royal, restrained theme tokens.
+ *
+ * Rules baked in here:
+ * - Gold (#C9A227) is for accents, borders, and focus rings only. It is never
+ *   used as body text on parchment; the contrast test enforces the text pairs.
+ * - Light mode surfaces are parchment; dark mode surfaces are ink.
+ * - Focus rings are always gold and always visible.
+ * - Fonts resolve through variables that next/font fills, so no request ever
+ *   leaves the site for a font.
+ */
+:root {
+  color-scheme: light;
+
+  --ink: #1b1440; /* deep royal indigo: dark surfaces, primary text on parchment */
+  --velvet: #3a1f5d; /* plum: cards, buttons */
+  --parchment: #f7f1e3; /* ivory reading surfaces */
+  --gold: #c9a227; /* accents, hairlines, focus rings only */
+  --emerald: #1f5e46; /* living things and success messages */
+
+  /* Semantic aliases; components only use these. */
+  --surface: var(--parchment);
+  --surface-raised: #fffdf7;
+  --text: var(--ink);
+  --text-muted: #4b4370;
+  --text-on-velvet: var(--parchment);
+  --success: var(--emerald);
+  --focus-ring: 2px solid var(--gold);
+  --hairline: 1px solid color-mix(in srgb, var(--gold) 65%, transparent);
+
+  --font-display: var(--font-display-next, "Cormorant Garamond", Georgia, serif);
+  --font-body: var(--font-body-next, "Source Sans 3", system-ui, sans-serif);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1.25rem;
+  --space-6: 2rem;
+  --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: var(--ink);
+    --surface-raised: #251a4d;
+    --text: var(--parchment);
+    --text-muted: #cfc7e8;
+    --hairline: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+}
+
+/* Motion is opt-out safe: nothing animates when the visitor asks for stillness. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
