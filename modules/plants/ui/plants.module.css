@@ -1,0 +1,83 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--hairline);
+  vertical-align: top;
+}
+
+.caption {
+  text-align: left;
+  color: var(--text-muted);
+  padding-bottom: var(--space-2);
+}
+
+.scientific {
+  display: block;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.jobList {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* Zone patterns reinforce text labels; they never carry meaning alone. */
+.zoneCold,
+.zoneMild,
+.zoneWarm {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.35rem;
+  border: var(--hairline);
+  vertical-align: middle;
+}
+
+.zoneCold {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--velvet) 0 3px,
+    var(--surface-raised) 3px 6px
+  );
+}
+
+.zoneMild {
+  background: radial-gradient(var(--emerald) 1px, transparent 1.5px);
+  background-size: 5px 5px;
+}
+
+.zoneWarm {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--emerald) 0 2px,
+    var(--surface-raised) 2px 5px
+  );
+}
+
+.badgeCurated {
+  display: inline-block;
+  border: 1px solid var(--emerald);
+  color: var(--success);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+}
+
+.badgeAiResearched {
+  display: inline-block;
+  border: 2px dashed var(--gold);
+  color: var(--text);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+}
+
+.termRow {
+  margin-top: var(--space-4);
+}
