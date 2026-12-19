@@ -88,7 +88,7 @@ a module is the mirror image: delete its folder and delete its registry lines.
 
 Development-time dependencies are `vitest`, `tsx`, `typescript`, ESLint,
 `typedoc`, `zod-to-json-schema`, `@playwright/test`, `@axe-core/playwright`,
-`size-limit`, and Changesets. No runtime dependency beyond the list above.
+`size-limit` replaced by apps/web/scripts/first-load-size.mjs (gzip sum of the chunks the home page loads), and Changesets. No runtime dependency beyond the list above.
 
 ## Security notes
 
