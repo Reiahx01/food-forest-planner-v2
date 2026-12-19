@@ -65,8 +65,10 @@ renders modules, and it does so exclusively through the registry.
    (default-export a server component), pure logic in `logic/`, tests next to
    the logic, and `README.mdx` (the docs guide page).
 2. In the manifest, call `defineModule({ id, title, nav: { href, icon, order },
-   load: () => import("./ui/page"), schemas?, docs: "./README.mdx",
-   dependsOn?: [] })`. The `load` field is what keeps module UI lazy.
+   schemas?, docs: "./README.mdx", dependsOn?: [] })`. Keep the manifest
+   data-only: never import `./ui/...` from it. The `/modules/<id>` route loads
+   `ui/page.tsx` by convention, so module client code stays off every other
+   page. `pnpm check:modules` enforces this.
 3. Add two lines to `apps/web/src/registry.ts`: the manifest import and one
    entry in the `registry` array. That is the entire wiring step.
 
