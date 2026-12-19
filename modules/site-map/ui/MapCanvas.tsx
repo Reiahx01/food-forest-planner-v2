@@ -12,7 +12,7 @@ import type {
   MapPoint,
   MapShape,
 } from "../../../packages/core/src/schemas/map.ts";
-import { imageFeetSize, pxPerFoot, pxToFeet } from "../logic/calibration.ts";
+import { imageFeetSize, pxPerFoot } from "../logic/calibration.ts";
 import {
   OBJECT_KINDS,
   OBJECT_KIND_NAMES,
@@ -160,7 +160,7 @@ export function MapCanvas({
     setStatus("Both ends set. Check the length in feet, then choose Trace outlines.");
   }
 
-  function usePhotoWidth(): void {
+  function applyPhotoWidth(): void {
     const width = Number(photoWidthFeet);
     if (!photoWidthFeet.trim() || !Number.isFinite(width) || width <= 0) {
       setStatus("Type how wide the whole photo is, in feet, as a number above zero.");
@@ -390,7 +390,7 @@ export function MapCanvas({
             value={photoWidthFeet}
             onChange={(event) => setPhotoWidthFeet(event.target.value)}
           />
-          <button type="button" onClick={usePhotoWidth}>
+          <button type="button" onClick={applyPhotoWidth}>
             Use this width
           </button>
           {pointA || pointB ? (
@@ -619,7 +619,6 @@ export function MapCanvas({
           </g>
         </svg>
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element -- user upload served by our own route
         <img
           src={imageUrl}
           alt="Your uploaded site photo, waiting for a scale line"

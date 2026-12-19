@@ -33,7 +33,9 @@
 .controls button:focus-visible,
 .controls input:focus-visible,
 .controls select:focus-visible,
-.table tr:focus-visible {
+.table tr:focus-visible,
+.cellInput:focus-visible,
+.save:focus-visible {
   outline: var(--focus-ring);
   outline-offset: 2px;
 }
@@ -43,9 +45,21 @@
   min-height: 1.5rem;
 }
 
+.hint {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.note {
+  border-left: 4px solid var(--gold);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-raised);
+}
+
 .image {
   width: 100%;
-  max-height: 26rem;
+  max-height: 32rem;
   cursor: crosshair;
   border: var(--hairline);
   display: block;
@@ -53,22 +67,119 @@
 
 .canvas {
   width: 100%;
-  max-height: 26rem;
+  max-height: 32rem;
   border: var(--hairline);
   background: var(--surface-raised);
+}
+
+.drawing {
   cursor: crosshair;
+}
+
+/* Outline fills: each kind has its own pattern, so meaning never rests on color. */
+.fillHouse {
+  fill: color-mix(in srgb, var(--velvet) 30%, transparent);
+}
+
+.fillHard {
+  fill: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.fillBed {
+  fill: color-mix(in srgb, var(--emerald) 28%, transparent);
+}
+
+.patternStroke {
+  stroke: var(--ink);
+  stroke-opacity: 0.55;
+}
+
+.patternDot {
+  fill: var(--ink);
+  fill-opacity: 0.55;
+}
+
+.outline {
+  stroke: var(--ink);
+}
+
+.outlineSelected {
+  stroke: var(--gold);
+}
+
+.fence,
+.pathLine,
+.traceLine {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fence {
+  stroke: var(--ink);
+  stroke-dasharray: 1 0.6;
+}
+
+.pathLine {
+  stroke: color-mix(in srgb, var(--parchment) 70%, var(--ink));
+  stroke-opacity: 0.85;
+}
+
+.lineSelected {
+  stroke: var(--gold);
+}
+
+.traceLine {
+  stroke: var(--gold);
+}
+
+.tracePoint {
+  fill: var(--gold);
+  stroke: var(--ink);
+  stroke-width: 0.1;
+}
+
+.mapLabel {
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--parchment);
+  stroke-width: 0.25;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
 }
 
 .canopy {
   fill: color-mix(in srgb, var(--emerald) 25%, transparent);
   stroke: var(--emerald);
-  stroke-width: 0.5;
 }
 
-.canopySelected {
+.existingTree {
+  fill: color-mix(in srgb, var(--emerald) 15%, transparent);
+  stroke: var(--emerald);
+  stroke-dasharray: 0.8 0.5;
+}
+
+.siteFeature {
+  fill: color-mix(in srgb, var(--velvet) 25%, transparent);
+  stroke: var(--velvet);
+  stroke-dasharray: 0.3 0.3;
+}
+
+.markerSelected {
   fill: color-mix(in srgb, var(--emerald) 45%, transparent);
   stroke: var(--gold);
-  stroke-width: 0.8;
+}
+
+.northDial {
+  fill: color-mix(in srgb, var(--parchment) 85%, transparent);
+  stroke: var(--gold);
+}
+
+.northNeedle {
+  fill: var(--ink);
 }
 
 .table {
@@ -91,6 +202,28 @@
 .rowSelected {
   outline: var(--focus-ring);
   outline-offset: -2px;
+}
+
+.cellInput {
+  font: inherit;
+  width: 5.5rem;
+  min-height: 44px;
+  padding: var(--space-1, 0.25rem) var(--space-2);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.save {
+  justify-self: start;
+  font: inherit;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--velvet);
+  color: var(--text-on-velvet);
 }
 
 .success {
