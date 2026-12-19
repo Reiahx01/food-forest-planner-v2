@@ -71,9 +71,13 @@ async function servedHtml() {
 
 /** Every distinct JS chunk path the page references, minus legacy nomodule polyfills. */
 function chunkFiles(html) {
-  const noModule = new Set(
-    [...html.matchAll(/<script[^>]*\bnomodule\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => m[1]),
-  );
+  // Modern browsers skip <script nomodule>; the attribute can come before or
+  // after src, so check each script tag as a whole.
+  const noModule = new Set();
+  for (const [tag] of html.matchAll(/<script\b[^>]*>/gi)) {
+    const src = /\bsrc="([^"]+)"/i.exec(tag)?.[1];
+    if (src && /\bnomodule\b/i.test(tag)) noModule.add(src);
+  }
   const urls = [...html.matchAll(/\/_next\/static\/[^"'\\\s]+?\.js/g)]
     .map((m) => m[0])
     .filter((url) => !noModule.has(url));
