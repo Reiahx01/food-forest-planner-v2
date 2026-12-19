@@ -1,7 +1,7 @@
 import type { z } from "zod";
 import { CompanionEdgeSchema, CompanionGraphSchema } from "./companions.ts";
 import { LocationSchema } from "./location.ts";
-import { MapObjectSchema, MapPlanSchema } from "./map.ts";
+import { MapObjectSchema, MapPlanSchema, MapShapeSchema } from "./map.ts";
 import { PlantSchema } from "./plants.ts";
 
 export * from "./companions.ts";
@@ -21,6 +21,7 @@ export const documentedSchemas: ReadonlyArray<{
   { name: "CompanionEdge", schema: CompanionEdgeSchema },
   { name: "CompanionGraph", schema: CompanionGraphSchema },
   { name: "MapObject", schema: MapObjectSchema },
+  { name: "MapShape", schema: MapShapeSchema },
   { name: "MapPlan", schema: MapPlanSchema },
   { name: "Location", schema: LocationSchema },
 ];
