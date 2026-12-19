@@ -14,7 +14,6 @@ const manifest = (
     id,
     title: id,
     nav: { href: `/modules/${id}`, icon: id, order },
-    load: async () => ({ default: null }),
     docs: "./README.mdx",
     dependsOn: deps,
   });

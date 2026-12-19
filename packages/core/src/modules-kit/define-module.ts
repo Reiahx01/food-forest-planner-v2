@@ -2,10 +2,16 @@
  * Module manifest types and defineModule().
  *
  * A module declares everything the app and the docs site need:
- * navigation placement, a lazy UI loader, its Zod schemas, its docs page,
+ * navigation placement, its Zod schemas, its docs page,
  * and optional dependencies on other modules. Keeping this in @ffp/core
  * (pure TypeScript, no React, no I/O) lets tests and the docs generator
  * load manifests without pulling in the web app.
+ *
+ * A manifest is data only. Its UI lives at `modules/<id>/ui/page.tsx` by
+ * convention, and only the `/modules/<id>` route imports it. Manifests must
+ * not reference their UI: the shared layout reads every manifest for the nav,
+ * so any UI import here would ship every module's client code on every page.
+ * `pnpm check:modules` enforces both rules.
  */
 
 /** Navigation placement for a module inside the web app. */
@@ -18,12 +24,6 @@ export interface ModuleNav {
   order: number;
 }
 
-/**
- * Lazy UI loader. Returns a component as `default` so the web app can
- * code-split every module. Typed loosely here so core stays React-free.
- */
-export type ModuleLoader = () => Promise<{ default: unknown }>;
-
 /** Registered Zod schemas the docs site renders as reference tables. */
 export type ModuleSchemas = Record<string, { _def: unknown }>;
 
@@ -33,7 +33,6 @@ export interface ModuleManifest {
   /** Human-readable title used in nav, page headings, and docs. */
   title: string;
   nav: ModuleNav;
-  load: ModuleLoader;
   schemas?: ModuleSchemas;
   /** Path to the module's README.mdx, relative to the manifest file. */
   docs: string;
