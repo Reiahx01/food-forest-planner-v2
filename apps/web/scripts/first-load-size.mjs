@@ -3,8 +3,10 @@
  * First-load JS budget for the web app (`pnpm size`, run after `next build`).
  *
  * Collects every /_next/static JS chunk the home page loads and sums their
- * gzipped sizes. Fails above the 100 KB budget. This replaces size-limit,
- * which cannot resolve App Router route trees.
+ * gzipped sizes. Fails above the 140 KB budget: React and Next.js alone are
+ * about 130 KB gzipped, so this leaves a small margin and fails if app code
+ * starts shipping to the home page. Override with SIZE_BUDGET_KB.
+ * This replaces size-limit, which cannot resolve App Router route trees.
  *
  * Source of the home page HTML, in order:
  *   1. the prerendered file in .next/server/app (static home page), or
@@ -21,7 +23,8 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.resolve(here, "..");
 const nextDir = path.join(webRoot, ".next");
-const budgetBytes = 100 * 1024;
+const budgetKb = Number(process.env.SIZE_BUDGET_KB ?? 140);
+const budgetBytes = budgetKb * 1024;
 const port = Number(process.env.SIZE_PORT ?? 3999);
 
 function fail(message) {
