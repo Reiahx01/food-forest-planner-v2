@@ -1,13 +1,23 @@
 # Site map
 
-Draw your land once, then place plants on it in real-world feet.
+Draw your land once, then trace the house and yard on it in real-world feet.
+Zones, shade and sectors all build on this drawing.
 
 ## What this module owns
 
-- `logic/calibration.ts`: pure scale math. Two clicked points plus a known distance produce pixels-per-foot; every stored coordinate is in feet.
-- `logic/shapes.ts`: pure object operations, including the full keyboard equivalent of the canvas: arrows move the selected object, Shift plus arrows resize it, Delete removes it.
-- `ui/page.tsx`: server-rendered upload form and plan view; `ui/MapCanvas.tsx`: the only client component, holding the calibration clicks, the SVG canvas, the object table, and the save action.
-- `ui/actions.ts`: server actions for upload and save. Both validate with Zod and authorize through the single `requireUser()` data-access stub.
+- `logic/calibration.ts`: pure scale math. Two clicked points plus a known distance produce pixels-per-foot; every stored coordinate is in feet. Typing the photo's total width is the keyboard way to set the same scale.
+- `logic/outlines.ts`: pure outline math and editing. House footprints, driveways, patios and beds are closed areas; fences and paths are open lines. It measures area and length, moves whole outlines from the keyboard, holds the house height used for shade, and describes the north arrow in words.
+- `logic/shapes.ts`: pure marker operations for round markers: planned trees, shrubs, beds, stepping stones and water, plus existing trees, downspouts and buried utilities. Arrows move the selected marker, Shift plus arrows resize it, Delete removes it.
+- `ui/page.tsx`: server-rendered upload form and the saved plan; `ui/MapCanvas.tsx`: the only client component, holding the three drawing modes (set the scale, trace outlines, place markers), the north arrow, the SVG canvas, both tables, and the save button.
+- Server code lives in the web app: `apps/web/src/lib/site-map-actions.ts` (upload and save actions) and `apps/web/src/lib/site-map-store.ts` (the one place plans are read and written). Both actions validate with Zod and authorize through the single `requireUser()` data-access stub.
+
+## Saving and coming back
+
+Your plan is saved per user. The page loads exactly what you last saved: the
+scale, every outline and marker, the house height and the north arrow.
+Uploading a new photo keeps everything you drew, because it is stored in feet,
+and asks you to set the scale again on the new photo. A save is refused if the
+photo changed since the page loaded, so an old tab cannot overwrite new work.
 
 ## Upload security
 
@@ -17,10 +27,16 @@ Uploads are treated as untrusted input:
 - The real format is checked from magic bytes (JPEG, PNG, WebP). The browser-declared type is not trusted.
 - SVG is rejected outright by extension, declared type, and content scan, so no uploaded markup is ever rendered.
 - Images are re-encoded with `sharp` (rotation applied, quality capped), which also strips EXIF and GPS metadata.
-- Stored plans keep only the re-encoded file name, pixel size, calibration line, and objects in feet. Locations elsewhere in the app stay ZIP-level or two-decimal coordinates.
+- Replacing a photo deletes the old file. Stored plans keep only the re-encoded file name, pixel size, calibration line, and geometry in feet.
 
 ## Accessibility contract
 
-The object table is the non-visual equivalent of the canvas, not an afterthought:
-selecting a row and using arrow keys, Shift plus arrows, and Delete performs the
-same edits, and every action announces itself in a polite live region.
+The two tables are the non-visual equivalent of the canvas, not an afterthought:
+
+- Outlines: select a row and use arrow keys to move the whole outline one foot, or Delete to remove it. The house row has a labelled height box.
+- Markers: arrow keys move, Shift plus arrows resize, Delete removes.
+- Corners can be typed in feet instead of clicked, and the scale can be set by typing the photo's width.
+- Outline types use different fill patterns (hatching, dots, grid, rows) and text labels, never color alone.
+- Every action announces itself in a polite live region.
+
+Marking a buried utility shows a reminder to call 811 before digging.
