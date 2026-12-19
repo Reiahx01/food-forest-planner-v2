@@ -5,7 +5,6 @@ export const manifest = defineModule({
   id: "plants",
   title: "Plants",
   nav: { href: "/modules/plants", icon: "leaf", order: 20 },
-  load: () => import("./ui/page"),
   schemas: { plant: PlantSchema },
   docs: "./README.mdx",
 });
