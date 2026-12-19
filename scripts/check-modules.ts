@@ -35,6 +35,15 @@ for (const id of moduleIds) {
   if (!existsSync(path.join(dir, "README.mdx"))) {
     problems.push(`modules/${id} is missing README.mdx (the module docs page).`);
   }
+  if (!existsSync(path.join(dir, "ui", "page.tsx"))) {
+    problems.push(`modules/${id} is missing ui/page.tsx (the module page the /modules/${id} route loads).`);
+  }
+  const manifestSource = readFileSync(path.join(dir, "manifest.ts"), "utf8");
+  if (/["']\.\/ui\//.test(manifestSource)) {
+    problems.push(
+      `modules/${id}/manifest.ts imports its UI. Remove that import: the route loads ui/page.tsx by convention, and a UI import in a manifest ships the module's client code on every page.`,
+    );
+  }
 }
 
 const registryText = readFileSync(registryFile, "utf8");
