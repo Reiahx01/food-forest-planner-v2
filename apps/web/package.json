@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --root ../..",
     "test:e2e": "playwright test",
-    "size": "size-limit"
+    "size": "node scripts/first-load-size.mjs"
   },
   "dependencies": {
     "@ffp/core": "workspace:*",
@@ -28,18 +28,9 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
     "@playwright/test": "^1.55.0",
-    "@size-limit/file": "^11.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "size-limit": "^11.0.0",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"
-  },
-  "size-limit": [
-    {
-      "name": "First load JS for the home route",
-      "path": "/",
-      "limit": "100 KB"
-    }
-  ]
+  }
 }
