@@ -1,4 +1,5 @@
-import { Card } from "../../../../packages/ui/src/index.ts";
+// Direct import keeps the ui barrel's client components off the home page.
+import { Card } from "../../../../packages/ui/src/card/Card.tsx";
 import { orderedRegistry } from "../registry.ts";
 
 export default function HomePage() {

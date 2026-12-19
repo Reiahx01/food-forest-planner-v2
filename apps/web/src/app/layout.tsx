@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
-import { SkipLink } from "../../../../packages/ui/src/index.ts";
+// Import from the component file, not the ui barrel: the barrel re-exports
+// client components (Dialog, Tabs, Glossary) that would otherwise ship to
+// every page through this layout.
+import { SkipLink } from "../../../../packages/ui/src/skip-link/SkipLink.tsx";
 import { orderedRegistry, NAV_ICONS } from "../registry.ts";
 import "./globals.css";
 
