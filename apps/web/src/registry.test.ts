@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   registryWithout,
   validateRegistry,
@@ -10,6 +13,11 @@ import { manifest as plants } from "../../../modules/plants/manifest.ts";
 import { manifest as siteMap } from "../../../modules/site-map/manifest.ts";
 import { manifest as succession } from "../../../modules/succession/manifest.ts";
 import { NAV_ICONS, orderedRegistry } from "./registry.ts";
+
+const modulesDir = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../../modules",
+);
 
 const allManifests = [
   siteMap,
@@ -29,10 +37,14 @@ describe("web registry", () => {
     }
   });
 
-  it("lazily exposes loaders without eagerly importing any module UI", () => {
+  it("keeps manifests UI-free and every UI at its conventional path", () => {
     for (const manifest of allManifests) {
-      expect(typeof manifest.load).toBe("function");
-      expect(manifest.load.toString()).toContain("import");
+      const dir = path.join(modulesDir, manifest.id);
+      expect(existsSync(path.join(dir, "ui", "page.tsx"))).toBe(true);
+      const source = readFileSync(path.join(dir, "manifest.ts"), "utf8");
+      // A UI import in a manifest would put that module's client code on
+      // every page, because the shared layout reads every manifest.
+      expect(source).not.toMatch(/["']\.\/ui\//);
     }
   });
 
