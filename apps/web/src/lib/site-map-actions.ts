@@ -1,10 +1,11 @@
 "use server";
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { redirect } from "next/navigation";
 import { MapPlanSchema } from "../../../../packages/core/src/schemas/map.ts";
 import { requireUser } from "./auth.ts";
+import { loadPlan, writePlan } from "./site-map-store.ts";
 
 /**
  * Site-map server actions. Every write path in the app validates with Zod and
@@ -13,9 +14,10 @@ import { requireUser } from "./auth.ts";
  * rejection, and a sharp re-encode that also strips EXIF/GPS metadata.
  */
 
-const DATA_DIR = path.join(process.cwd(), ".data");
-const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
-const PLANS_DIR = path.join(DATA_DIR, "plans");
+const UPLOADS_DIR = path.join(process.cwd(), ".data", "uploads");
+/** Same rule the /api/uploads route serves by; only our own re-encoded names. */
+const SAFE_UPLOAD_NAME =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.jpg$/;
 
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 const ALLOWED_UPLOAD_FIELDS = new Set(["image"]);
@@ -53,7 +55,7 @@ function looksLikeSvg(bytes: Uint8Array, name: string, declaredType: string): bo
 }
 
 export async function uploadMapImage(formData: FormData): Promise<void> {
-  await requireUser();
+  const user = await requireUser();
 
   const file = formData.get("image");
   if (!(file instanceof File)) {
@@ -99,11 +101,21 @@ export async function uploadMapImage(formData: FormData): Promise<void> {
   await mkdir(UPLOADS_DIR, { recursive: true });
   const fileName = `${crypto.randomUUID()}.jpg`;
   await writeFile(path.join(UPLOADS_DIR, fileName), encoded);
-  await writeFile(
-    path.join(UPLOADS_DIR, "plan-meta.json"),
-    JSON.stringify({ fileName, width, height, objects: [] }, null, 2),
-  );
-  redirect("/modules/site-map?ok=1");
+
+  // A new photo keeps everything drawn so far (it is all in feet) but needs
+  // a new scale line, because the old one was measured on the old photo.
+  const existing = await loadPlan(user.id);
+  await writePlan(user.id, {
+    imageFileName: fileName,
+    imagePx: { width, height },
+    objects: existing?.objects ?? [],
+    shapes: existing?.shapes ?? [],
+    northDegrees: existing?.northDegrees ?? 0,
+  });
+  if (existing && SAFE_UPLOAD_NAME.test(existing.imageFileName)) {
+    await unlink(path.join(UPLOADS_DIR, existing.imageFileName)).catch(() => undefined);
+  }
+  redirect(`/modules/site-map?ok=${existing ? "replaced" : "1"}`);
 }
 
 export async function savePlan(
@@ -118,10 +130,20 @@ export async function savePlan(
         "That plan did not pass our checks, so nothing was saved. Check the calibration line and the objects, then try again.",
     };
   }
-  await mkdir(PLANS_DIR, { recursive: true });
-  await writeFile(
-    path.join(PLANS_DIR, `${user.id}.json`),
-    JSON.stringify(parsed.data, null, 2),
-  );
-  return { ok: true, message: "Saved your map objects in feet." };
+  // Only the photo the server stored for this user can be saved against.
+  const stored = await loadPlan(user.id);
+  if (!stored || stored.imageFileName !== parsed.data.imageFileName) {
+    return {
+      ok: false,
+      message:
+        "Your site photo changed since this page loaded, so nothing was saved. Reload the page and try again.",
+    };
+  }
+  await writePlan(user.id, parsed.data);
+  const outlines = parsed.data.shapes.length;
+  const objects = parsed.data.objects.length;
+  return {
+    ok: true,
+    message: `Saved your map: ${outlines} ${outlines === 1 ? "outline" : "outlines"} and ${objects} ${objects === 1 ? "object" : "objects"}, all in feet.`,
+  };
 }
