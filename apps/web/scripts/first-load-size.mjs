@@ -87,8 +87,18 @@ const files = chunkFiles(page.html);
 if (files.length === 0) fail(`No client JS chunks found in ${page.source}.`);
 
 let total = 0;
-for (const file of files) total += gzipSync(readFileSync(file)).length;
+const rows = [];
+for (const file of files) {
+  const raw = readFileSync(file);
+  const gz = gzipSync(raw).length;
+  total += gz;
+  rows.push({ file: path.relative(nextDir, file), gz, raw: raw.length });
+}
 
+rows.sort((a, b) => b.gz - a.gz);
+for (const row of rows) {
+  console.log(`  ${(row.gz / 1024).toFixed(1).padStart(6)} KB gz  ${(row.raw / 1024).toFixed(1).padStart(7)} KB raw  ${row.file}`);
+}
 const kb = (total / 1024).toFixed(1);
 const used = Math.round((total / budgetBytes) * 100);
 console.log(
