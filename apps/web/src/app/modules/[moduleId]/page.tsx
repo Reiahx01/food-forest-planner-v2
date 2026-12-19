@@ -22,7 +22,12 @@ export async function generateMetadata({
   return { title: manifest ? manifest.title : "Not found" };
 }
 
-/** Routes are generated from the registry; the UI itself is lazy-loaded. */
+/**
+ * Routes are generated from the registry. Each module's UI is loaded here, and
+ * only here, from its conventional `modules/<id>/ui/page.tsx`. The id has
+ * already been checked against the registry, so only registered modules load,
+ * and module client code never reaches the shared layout or the home page.
+ */
 export default async function ModuleRoutePage({
   params,
   searchParams,
@@ -35,7 +40,9 @@ export default async function ModuleRoutePage({
   if (!manifest) notFound();
 
   const query: SearchParams = await searchParams;
-  const loaded = await manifest.load();
+  const loaded: { default: unknown } = await import(
+    `../../../../../../modules/${manifest.id}/ui/page.tsx`
+  );
   const ModulePage = loaded.default as (props: ModulePageProps) => React.ReactNode;
 
   return (
