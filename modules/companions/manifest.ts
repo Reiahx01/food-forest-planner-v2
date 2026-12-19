@@ -8,7 +8,6 @@ export const manifest = defineModule({
   id: "companions",
   title: "Companions",
   nav: { href: "/modules/companions", icon: "link", order: 30 },
-  load: () => import("./ui/page"),
   schemas: {
     edge: CompanionEdgeSchema,
     graph: CompanionGraphSchema,
