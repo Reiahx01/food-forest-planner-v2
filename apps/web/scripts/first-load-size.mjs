@@ -109,7 +109,7 @@ for (const row of rows) {
 const kb = (total / 1024).toFixed(1);
 const used = Math.round((total / budgetBytes) * 100);
 console.log(
-  `First-load JS (gzipped): ${kb} KB of a 100 KB budget (${used}% used), ` +
+  `First-load JS (gzipped): ${kb} KB of a ${budgetKb} KB budget (${used}% used), ` +
     `${files.length} chunk(s), from ${page.source}.`,
 );
 if (total > budgetBytes) fail("First-load JS budget exceeded.");
