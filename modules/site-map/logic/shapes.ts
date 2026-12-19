@@ -3,15 +3,42 @@ import type {
   MapPoint,
 } from "../../../packages/core/src/schemas/map.ts";
 
+/**
+ * Kept in step with MAP_OBJECT_KINDS in packages/core/src/schemas/map.ts (a
+ * test checks this). Duplicated on purpose: importing the schema file here
+ * would pull Zod into the map editor's browser bundle.
+ */
 export const OBJECT_KINDS = [
   "tree",
   "shrub",
   "bed",
   "path",
   "water",
+  "existing-tree",
+  "downspout",
+  "utility",
 ] as const;
 
 export type ObjectKind = (typeof OBJECT_KINDS)[number];
+
+/** Plain-language names for menus, labels and announcements. */
+export const OBJECT_KIND_NAMES: Record<ObjectKind, string> = {
+  tree: "New tree",
+  shrub: "Shrub",
+  bed: "Round bed",
+  path: "Stepping stone",
+  water: "Water feature",
+  "existing-tree": "Existing tree",
+  downspout: "Downspout",
+  utility: "Buried utility",
+};
+
+/** Markers that record what is already on the site. */
+export const EXISTING_FEATURE_KINDS: ReadonlyArray<ObjectKind> = [
+  "existing-tree",
+  "downspout",
+  "utility",
+];
 
 function nextId(objects: readonly MapObject[]): string {
   const used = objects.reduce((max, object) => {
@@ -31,7 +58,7 @@ export function addObject(
   const created: MapObject = {
     id: nextId(objects),
     kind,
-    label: `${kind} ${nextId(objects).replace("obj-", "")}`,
+    label: `${OBJECT_KIND_NAMES[kind]} ${nextId(objects).replace("obj-", "")}`,
     center,
     radiusFeet,
   };
